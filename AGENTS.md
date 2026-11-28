@@ -80,14 +80,14 @@ corto en `docs/adr/`.
 |---|---|---|---|
 | P1 | **Decir que sabes algo cuando no lo sabes** | Decir «no lo sé» (norma A2, sección 5.4) | Ver A2 |
 | P2 | **Crear ramas de más** | Una rama por ticket. Como mucho 3 ramas `feature/` abiertas a la vez. Una rama vive 7 días como máximo o se cierra | CI semanal que cuenta ramas y su antigüedad |
-| P3 | Hacer push directo a `main` o `develop` | Siempre mediante una PR | Protección de ramas en GitHub |
+| P3 | Hacer push directo a `main` o `develop` | Siempre mediante una PR | Protección de ramas en GitHub (**pendiente de configurar**, sección 8) |
 | P4 | Subir secretos a git | `.env` ignorado y `.env.example` sin valores | gitleaks en CI |
 | P5 | Dar algo por terminado sin comprobar que funciona | Se definirá con la sección 6 | Pendiente |
 | P6 | Inventar datos nutricionales o métricas | Dato con fuente, o «desconocido» | Pruebas del dominio y revisión |
 | P7 | Añadir una dependencia o tecnología sin preguntar | Proponerla con su motivo | Revisión de cambios en el fichero de dependencias |
 | P8 | Duplicar documentación | Una sola fuente y enlaces a ella | Revisión humana |
 | P9 | Escribir una norma sin forma de comprobarla | Toda norma nueva llega con su comprobación, o se queda como guía | Revisión de cambios en `AGENTS.md` |
-| P10 | Borrar, reescribir historia publicada o hacer push forzado sin permiso | Preguntar antes | Protección de ramas y revisión humana |
+| P10 | Borrar, reescribir historia publicada o hacer push forzado sin permiso | Preguntar antes | Protección de ramas (**pendiente de configurar**) y revisión humana |
 
 ## 5. Flujo de trabajo
 
@@ -111,8 +111,23 @@ release/              ●─●                   de develop → a main y develo
 | `hotfix/` | `main` | `main` y `develop` | `hotfix/1.2.1` | Merge commit y tag `v1.2.1` |
 
 - `main` y `develop` son las dos únicas ramas permanentes.
-- GitHub borra la rama al fusionarla (ajuste del repo).
 - Versionado semántico: MAYOR.MENOR.PARCHE.
+
+**Ajustes del repo y uso de ramas · Decidido (28/11/2026)**
+
+- **La rama por defecto es `develop`.** Así GitHub propone `develop` como destino
+  de las PR y `Closes #N` cierra la issue al fusionar.
+- **GitHub borra la rama al fusionarla.** La copia local se borra a mano con
+  `git branch -D <rama>`: después de un squash, `-d` siempre avisa de que la rama
+  «no está fusionada», porque el squash crea un commit nuevo. Usar `-D` solo
+  cuando la PR esté *Merged*.
+- **Los spikes que cambian ficheros usan `feature/`**, con `spike` en el nombre:
+  `feature/4-spike-tabula`. No existe el prefijo `spike/`.
+
+| Lo comprueba | Cómo |
+|---|---|
+| Rama por defecto y borrado automático | Ajustes del repo (`gh repo view --json defaultBranchRef,deleteBranchOnMerge`) |
+| Nombres de rama | Revisión humana de la PR |
 
 ### 5.2 Tickets · Propuesto
 
@@ -130,14 +145,28 @@ pantalla y prueba) y que se puede probar por sí solo.
 - Borrar o renombrar ficheros y los binarios no los hace el motor: van en un
   commit aparte hecho a mano.
 
-**Dónde viven los tickets · Abierto:** se propone GitHub Issues con un tablero
-de GitHub Projects, que deja rastro visible para la memoria del TFG. Cada issue
-lleva:
+**Dónde viven los tickets · Decidido (28/11/2026):** en **GitHub Issues**, que
+deja rastro visible para la memoria del TFG. Los spikes llevan la etiqueta
+`spike`. El tablero de GitHub Projects queda **Abierto**. Cada issue lleva:
 
 - **Objetivo**: una frase.
 - **Ficheros en propiedad**: lo único que se puede tocar.
 - **Hecho cuando**: criterios comprobables.
 - **Pruebas**: qué prueba demuestra que funciona.
+- **Cómo se hará**: el plan aprobado antes de empezar (norma A1).
+
+**Tareas sin cambios en el repo · Decidido (28/11/2026):**
+
+- Si una tarea **no cambia ficheros del repo** (por ejemplo, una consulta o una
+  comparación), lleva issue, pero **no rama ni PR**. Sus resultados van como
+  comentario en la propia issue, y la issue se cierra a mano.
+- **No se guarda una copia del ticket en el repo** (por ejemplo, `ticket.md`): la
+  issue es la única fuente (P8).
+
+| Lo comprueba | Cómo |
+|---|---|
+| Que cada cambio tenga issue | La PR enlaza su issue con `Closes #N`; revisión humana |
+| Sin copias del ticket | Revisión humana del diff (P8) |
 
 ### 5.3 Desarrollo con el motor (LangGraph)
 
@@ -221,7 +250,7 @@ revisor del motor. El agente entrega:
 |---|---|
 | A1 | El ticket lleva un apartado «Cómo se hará» aprobado antes de empezar |
 | A2 | Revisión humana, y el revisor del motor cuando el perfil `foodex` lleve esta norma |
-| A3 | Protección de ramas: una PR no se fusiona sin la aprobación del dueño |
+| A3 | Protección de ramas: una PR no se fusiona sin la aprobación del dueño (**pendiente de configurar**; hasta entonces, solo el dueño fusiona) |
 
 **Con qué herramienta se hace cada cosa · Propuesto**
 
@@ -257,6 +286,24 @@ Tiene dos skills:
 
 Como cualquier tarea, su uso se propone antes (norma A1).
 
+### 5.6 Datos externos · Decidido (28/11/2026)
+
+Los datos descargados de terceros (Excel, PDF, CSV, páginas web) **no se suben al
+repositorio**.
+
+- Se guardan en `~/datos/foodex/<fuente>/<edición o fecha>/`, por ejemplo
+  `~/datos/foodex/aesan/2022/`.
+- Cada carpeta lleva un `SHA256SUMS` con la huella de cada fichero, para
+  comprobar que no ha cambiado (`sha256sum -c SHA256SUMS`).
+- El informe de cada fuente, en `docs/investigacion/`, indica la ruta, el origen,
+  la fecha de descarga y las huellas.
+- Al repo solo van los informes y los scripts de solo lectura que los reproducen.
+
+| Lo comprueba | Cómo |
+|---|---|
+| No se suben datos ni binarios | Revisión humana del diff; más adelante, un check de CI que rechace `.xlsx`, `.pdf` y `.csv` (sección 6) |
+| Huellas | `sha256sum -c SHA256SUMS` en la carpeta de la fuente |
+
 ## 6. Testing y CI/CD · Pendiente
 
 Se documentará cuando esté definida la arquitectura (secciones 2 y 3). Hasta
@@ -290,11 +337,14 @@ Refs #<nº-issue>
   interfaz y una lista de comprobación (pruebas, documentación y sin secretos).
 - Para fusionar: CI en verde y la revisión del dueño.
 
-**Autoría · Decidido (26/11/2026)**
+**Autoría · Decidido (26/11/2026; ajustado el 28/11/2026)**
 
-- **Cada commit tiene como autor y como committer solo al dueño**, con su
-  identidad de git (`user.name` y `user.email`). Ningún agente aparece como
-  autor.
+- **El autor de cada commit es siempre el dueño**, con su identidad de git
+  (`user.name` y `user.email`). Ningún agente aparece como autor ni como
+  committer.
+- **En las fusiones hechas desde la web de GitHub, el committer es GitHub.**
+  Es un efecto de GitHub, no una marca de IA, y se acepta. En los commits hechos
+  en local, el committer también es el dueño.
 - **Ninguna marca de IA en el historial:** nada de `Co-Authored-By`,
   `Generated with`, `Asistido-por`, ni nombres de agentes o herramientas
   (Claude, Codex, Gemini, motor…) en el mensaje.
@@ -306,7 +356,7 @@ Refs #<nº-issue>
 |---|---|
 | Firma de agente en Claude Code | `.claude/settings.json` con `"attribution": false` |
 | Mensaje | Hook `commit-msg`, que rechaza los trailers `*-by:` y los nombres de agentes |
-| Autor | CI comprueba que el autor y el committer de cada commit de la PR sean el dueño |
+| Autor | CI comprueba que el autor de cada commit de la PR sea el dueño, y que el committer sea el dueño o GitHub (`GitHub <noreply@github.com>`) |
 | Caracteres invisibles | CI busca Unicode invisible en el diff |
 | Hook saltado con `--no-verify` | CI repite la comprobación del mensaje |
 
@@ -326,6 +376,17 @@ Refs #<nº-issue>
 1. Qué es exactamente el prototipo: usuarios, alcance mínimo y calendario del
    TFG.
 2. Stack (sección 2).
-3. Nombre del repo, y si es público o privado.
-4. Tickets en GitHub Issues o en ficheros.
-5. Si las prohibiciones P1–P10 se aprueban tal cual.
+3. Qué partes del proyecto serán privadas. El repo `foodex` es **público** y
+   puede seguir siéndolo (documentación, investigación y normas). La
+   implementación de la app, la obtención de datos y el desarrollo de la base de
+   datos **podrían ser privados**: decidir cómo (por ejemplo, un repo privado
+   aparte) antes de empezar esa parte. El nombre ya está decidido: `foodex`.
+   Se valora hacer privado el propio repo `foodex`. Antes, conseguir GitHub Pro
+   (gratis con el GitHub Student Developer Pack): con la cuenta gratuita, un repo
+   privado pierde la protección de ramas (punto 5).
+4. Si las prohibiciones P1–P10 se aprueban tal cual.
+5. Configurar la protección de `main` y `develop` en GitHub. Hasta entonces,
+   P3, P10 y A3 dependen solo de la disciplina del dueño.
+6. Si se usa un tablero de GitHub Projects (sección 5.2).
+
+Resueltas: dónde viven los tickets (GitHub Issues, sección 5.2, 28/11/2026).
