@@ -23,6 +23,7 @@ supongo** (deducción) o **No lo sé**.
 | Buscador | <https://ias.ceu.es/tabula-bbdd/buscador-alimentos/> |
 | Ficha de un producto | `https://ias.ceu.es/alimento/a-<código>/` |
 | Metodología (PDF) | <https://ias.ceu.es/wp-content/uploads/Tabula_Metodologia_ESP.pdf> (`Last-Modified`: 14/05/2024; describe la v2, ver P12) |
+| Nota técnica de la v3.0 | EuroFIR, «TABULA™ 3.0»: <https://www.eurofir.org/17804-2/> (periodo de recogida y número de productos; ver P12) |
 | Aviso legal | <https://ias.ceu.es/aviso-legal/> |
 | Artículo científico | «An updated picture of the food supply in Spain using the branded food composition database TABULA™», *Journal of Food Composition and Analysis* (citado en la presentación; no lo he leído) |
 
@@ -68,7 +69,7 @@ unos ±7 puntos para porcentajes en torno al 50 % y menor en los extremos.
 | P09 | ¿TFG? ¿App pública? | TFG: sí, como uso educativo y citando la fuente. App pública: **requiere autorización si no es «personal, educacional o no comercial»**. Si una app gratuita del TFG encaja ahí lo tienen que decir ellos. **Pendiente por decisión del jefe de proyecto:** pedir la autorización de uso comercial más adelante | TFG: **lo supongo**, con bastante confianza. App: **no lo sé** |
 | P10 | ¿Completitud? | **100 % de la muestra (200 de 200) con los 8 valores**, lo que en el conjunto sería al menos el ~98,5 % (regla del tres). Fibra en el 55,5 %; mono, poli y polialcoholes en un 2–3 %; almidón en el 0 %. Alguna vitamina o mineral en el 9 % (18 fichas) | **Lo sé** en la muestra. **Lo supongo** en el conjunto. Probablemente es efecto de su criterio de exclusión |
 | P11 | ¿Duplicados o incoherencias? | **8 códigos duplicados** (16 fichas). 283 fichas tienen un sufijo `-2` en la dirección, pero en 275 no existe la ficha sin sufijo: **no son duplicados**. Incoherencias en la muestra: **3 fichas de 200 (1,5 %)**, con 4 avisos: 2 con kcal muy alejadas del cálculo de Atwater, 1 con grasa + hidratos + proteína > 100 g y 1 con la relación kJ/kcal fuera de rango | Recuentos: **lo sé**. Origen del sufijo: **lo supongo** (fichas antiguas borradas o sin publicar en WordPress) |
-| P12 | ¿Fecha de los datos? | La v3.0 se publicó en septiembre de 2025. La metodología disponible es de la v2: recogida de enero de 2022 a octubre de 2023 y 6.500 productos. **La ficha no indica la fecha de cada dato**; WordPress da la fecha de carga (p. ej., 29/08/2025), que no es la de la etiqueta. Prometen «actualización periódica» | Fechas publicadas: **lo sé**. Periodo de recogida de la v3.0: **no lo sé**; habría que preguntarlo o leer el artículo |
+| P12 | ¿Fecha de los datos? | La v3.0 se publicó en septiembre de 2025 y **recoge datos de enero de 2024 a julio de 2025** (10.013 productos), según la nota técnica de EuroFIR. La v2 (metodología en PDF) los recogió de enero de 2022 a octubre de 2023, con 6.500 productos. **La ficha no indica la fecha de cada dato**; WordPress da la fecha de carga (p. ej., 29/08/2025), que no es la de la etiqueta. Prometen «actualización periódica» | **Lo sé**: presentación, metodología de la v2 y nota de EuroFIR. Fecha de cada ficha concreta: **no lo sé** |
 | P13 | ¿Supermercados y marcas? | En la muestra, marcas de distribuidor y de fabricante: Carrefour 46 (23 %), Auchan 15, Hacendado 14, El Corte Inglés 10, Knorr 5, Dia 4, Findus 4, Alteza 4, Nestlé 3… No hay ningún campo con el supermercado de venta | **Lo sé** en la muestra |
 | P14 | ¿Coincidencia con AESAN? | **3.395 códigos coinciden**: el 33,9 % de TABULA y el 11,5 % de AESAN. En la muestra, 62 de 200 (31 %) | **Lo sé**: sitemap cruzado con los EAN de AESAN |
 
@@ -84,17 +85,18 @@ una tolerancia de redondeo del 1 % o 0,05 g:
   20 % en un campo. Ejemplos: TUC, saturadas 8,9 → 1,9; Schär (EAN
   8008698006733), 108 → 145 kcal; Reina (8420756004466), 95 → 115 kcal.
 
-**Lo supongo:** gran parte se debe a reformulaciones, porque AESAN es de 2022 y
-TABULA recoge datos entre 2022 y 2025. **No lo sé** con certeza: ninguna de las
-dos fuentes fecha cada valor, así que no se puede distinguir una reformulación de
-un error de transcripción. En el spike #3 coincidieron los 5 pares revisados.
+**Lo supongo:** gran parte se debe a reformulaciones, porque se comparan
+etiquetas de 2022 (AESAN) con etiquetas de 2024–2025 (TABULA v3.0), con más
+de un año de diferencia (de 11/2022 a 01/2024 como mínimo). **No lo sé** con certeza: ninguna de las dos
+fuentes fecha cada valor, así que no se puede distinguir una reformulación de un
+error de transcripción. En el spike #3 coincidieron los 5 pares revisados.
 
 ### 3.2 Tabla comparativa
 
 | Aspecto | AESAN 2022 (#1) | TABULA 3.0 (#4) |
 |---|---|---|
 | Productos | 29.575 | 10.013 |
-| Fecha de los datos | 08–11/2022 | 2022–2025 (v2: 01/2022–10/2023) |
+| Fecha de los datos | 08–11/2022 | 01/2024–07/2025 (v2: 01/2022–10/2023) |
 | Procedencia | Etiquetas recogidas por Kantar | Webs de marcas y cadenas |
 | EAN válido | 100 % | ~75 % |
 | 8 valores completos | 94,4 % | ~100 % (muestra) |
