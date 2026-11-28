@@ -12,6 +12,13 @@ Actualmente en desarrollo. El repositorio comienza con la documentación
 académica básica; el alcance y la documentación técnica se ampliarán conforme
 avance el proyecto.
 
+## Documentación
+
+- [`AGENTS.md`](AGENTS.md): cómo se construye el proyecto (normas, flujo de trabajo y decisiones).
+- [`docs/investigacion/`](docs/investigacion/): investigaciones (spikes) sobre fuentes de datos nutricionales.
+  - [AESAN 2022](docs/investigacion/aesan.md): base de datos de alimentos y bebidas comercializados en España (#1).
+  - [TABULA 3.0](docs/investigacion/tabula.md): tablas de composición del IuAyS-CEU (#4).
+
 ## Autor
 
 Antonio José García Arias
