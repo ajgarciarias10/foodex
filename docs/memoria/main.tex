@@ -1,0 +1,626 @@
+\documentclass{article}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{float} 
+\usepackage{url}
+
+\title{Segunda Version — TFG Foodex}
+\author{Antonio Jose Garcia Arias}
+\date{28 de Noviembre 2026}
+
+\begin{document}
+\maketitle
+
+\section{Evaluación de la competencia}
+
+\subsection{Procedimiento de evaluación}
+\label{subsec:procedimiento_competencia}
+
+Evalué las versiones gratuitas para iOS de MyFitnessPal,
+Yazio y Cronometer. Para cada aplicación analicé el
+proceso de configuración inicial, la información solicitada,
+los mecanismos disponibles para registrar alimentos y
+el funcionamiento de la búsqueda textual.
+
+Registré el número de pasos y el tiempo necesario para
+completar la configuración inicial. También realicé
+capturas de pantalla para documentar las funcionalidades
+y los resultados observados.
+
+Para comparar la búsqueda de alimentos utilicé cuatro
+productos de un desayuno habitual: tomate rallado
+comercializado por Mercadona, pan Bimbo Natural 100\%,
+pechuga de pavo Campofrío y mantequilla de cacahuete
+Prozis.
+
+La evaluación corresponde a una única experiencia de uso.
+Por tanto, los tiempos registrados no representan valores
+medios ni permiten determinar la experiencia de otros usuarios.
+
+\subsection{MyFitnessPal}
+\label{subsec:myfitnesspal}
+
+\subsubsection{Proceso de registro}
+\label{subsubsec:myfitnesspal_registro}
+
+El proceso combinó la introducción de datos personales
+y físicos con otras pantallas destinadas a configurar
+funcionalidades de la aplicación, como las notificaciones
+o el seguimiento de actividad.
+
+Esta organización permitió completar el registro en
+un tiempo reducido durante la prueba, aunque fue
+necesario avanzar por las distintas pantallas para
+acceder al diario alimentario.
+
+\subsubsection{Búsqueda de alimentos}
+\label{subsubsec:myfitnesspal_busqueda}
+
+Durante las búsquedas encontré numerosas entradas con
+denominaciones similares, pero con diferencias en las
+raciones y los valores energéticos. Comprobé que algunas
+correspondían al mismo producto comercial, por lo que
+identifiqué registros duplicados que dificultaban la
+selección del alimento correcto.
+
+El hecho que confirma lo anterior es que la  documentación oficial de MyFitnessPal confirma que
+su catálogo incluye registros compartidos por usuarios
+\cite{myfitnesspal_datos}.
+
+La Figura~\ref{fig:myfitnesspal_busqueda} muestra un ejemplo
+de los resultados obtenidos, donde aparecen diferentes
+entradas para un mismo tipo de alimento.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]
+    {photos/1_myFitnessPal_search.jpeg}
+    \caption{Resultados de búsqueda de alimentos
+    en MyFitnessPal. Fuente: elaboración propia.}
+    \label{fig:myfitnesspal_busqueda}
+\end{figure}
+
+Por último y no menos importante,  hay limitaciones para el usuario
+de la capa gratuita, no tiene detector de alimentos mediante escaner de barras, no tiene detector de alimentos por foto, ni una funcionalidad que anote datos por el canal de voz, pues forman parte de la parte de pago.
+
+
+\subsection{Yazio}
+\label{subsec:yazio}
+
+\subsubsection{Proceso de registro}
+\label{subsubsec:yazio_registro}
+
+Completé \textbf{75 pasos en unos 11 minutos}. Yazio preguntó por datos físicos, objetivos, alimentación, experiencias previas, motivaciones, rutinas y entorno familiar. Intercaló preguntas con mensajes informativos y promocionales. No encontré una opción para omitir las preguntas necesarias para continuar.
+
+\subsubsection{Búsqueda y registro de alimentos}
+\label{subsubsec:yazio_busqueda}
+
+Durante la búsqueda de alimentos encontré varias entradas
+con denominaciones similares, pero con diferencias en los
+valores energéticos y las cantidades de referencia.
+
+También observé que la formulación de la consulta influía
+en los resultados obtenidos. Al buscar un producto de
+Campofrío mediante una combinación de términos relacionados
+con su marca y denominación comercial, aparecieron
+inicialmente alimentos que no correspondían al producto
+buscado. Al reformular la consulta, obtuve resultados
+más relacionados con el alimento esperado.
+
+La Figura~\ref{fig:yazio_busqueda} muestra uno de los
+resultados obtenidos durante la evaluación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.38\textwidth,
+        height=0.42\textheight,
+        keepaspectratio
+    ]{photos/2_yazio_search.jpeg}
+    \caption{Resultados de búsqueda de alimentos
+    en Yazio. Fuente: elaboración propia.}
+    \label{fig:yazio_busqueda}
+\end{figure}
+
+La relevancia de los resultados dependía de los términos
+introducidos, por lo que en determinadas ocasiones fue
+necesario modificar la consulta para localizar el producto.
+
+En cuanto al registro alimentario, pude añadir varios
+alimentos al diario, modificar posteriormente sus cantidades
+y eliminarlos. La aplicación actualizó los valores
+energéticos mostrados al realizar estos cambios.
+
+Estas observaciones destacan la importancia de ofrecer
+un mecanismo de búsqueda que facilite la identificación
+de productos comerciales y permita corregir rápidamente
+las cantidades registradas.
+
+\subsubsection{Valoración de la experiencia de uso}
+\label{subsubsec:yazio_experiencia}
+
+El registro inicial me resultó \textbf{demasiado largo}, aunque después valoré positivamente el funcionamiento. Observé opciones de búsqueda, cámara, código de barras y entrada por voz o texto. No encontré integración directa con Siri o Google Assistant durante la prueba.
+
+\subsection{Cronometer}
+\label{subsec:cronometer}
+
+\subsubsection{Proceso de registro}
+\label{subsubsec:cronometer_registro}
+
+Cronometer presentó \textbf{7 pasos numerados}
+y tardé aproximadamente \textbf{3 minutos}
+en completar la configuración inicial. Solicitó datos físicos, nivel de actividad, objetivos y datos de cuenta, con verificación del correo electrónico. Permitió omitir algunas preguntas sobre objetivos. El diario mostró el consumo y gasto energético, así como opciones para registrar alimentos y actividad.
+
+\subsubsection{Búsqueda de alimentos}
+\label{subsubsec:cronometer_busqueda}
+
+Durante la evaluación realicé búsquedas en español de
+productos alimentarios habituales, utilizando las consultas
+ ``pechuga de pavo'', ``tomate rallado'' y
+``mantequilla de cacahuete''.
+
+En los tres casos, la aplicación mostró el mensaje
+``Sin resultados'' y ofreció la posibilidad de crear
+manualmente un alimento.
+
+La Figura~\ref{fig:cronometer_busqueda} muestra uno de
+los casos observados.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.38\textwidth,
+        height=0.40\textheight,
+        keepaspectratio
+    ]{photos/3_cronometer_search.jpeg}
+    \caption{Ausencia de resultados para una búsqueda
+    en español en Cronometer. Fuente: elaboración propia.}
+    \label{fig:cronometer_busqueda}
+\end{figure}
+
+Según su documentación oficial, Cronometer utiliza
+diferentes fuentes de información nutricional, entre
+ellas NCCDB y USDA \cite{cronometer_fuentes}.
+
+Los resultados de las consultas realizadas evidencian
+una dificultad para localizar determinados alimentos
+mediante sus denominaciones habituales en español.
+
+La aplicación ofrecía como alternativa la creación de
+un nuevo alimento a partir de su información nutricional.
+Sin embargo, no pude completar el registro del desayuno
+con los productos seleccionados mediante búsqueda textual.
+
+Esta situación pone de manifiesto la importancia de
+considerar las denominaciones comerciales utilizadas
+en el mercado español al diseñar el catálogo y su
+mecanismo de búsqueda.
+
+\subsubsection{Modalidades de registro y limitaciones}
+\label{subsubsec:cronometer_modalidades}
+
+La búsqueda textual y el escáner de códigos de barras aparecían entre las opciones disponibles. Al intentar utilizar la entrada por voz y el registro fotográfico, Cronometer solicitó la suscripción Gold.
+
+\subsection{Comparación de las soluciones analizadas}
+\label{subsec:comparacion_competencia}
+
+Los procesos de configuración inicial presentaron
+diferencias importantes en cuanto a su duración
+y a la información solicitada.
+
+MyFitnessPal requirió aproximadamente 4 minutos
+para completar 16 pasos, mientras que Yazio
+necesitó alrededor de 11 minutos para recorrer
+75 pantallas. Por su parte, Cronometer presentó
+7 pasos numerados y su configuración se completó
+en aproximadamente 3 minutos.
+
+La Figura~\ref{fig:comparacion_registro} recoge
+algunas de las pantallas observadas durante
+estos procesos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.80\textheight,
+        keepaspectratio
+    ]{photos/collage_registro_competencia_real.png}
+
+    \caption{Comparación de las pantallas de configuración
+    inicial de MyFitnessPal, Yazio y Cronometer.
+    Fuente: capturas de elaboración propia,
+    organizadas en un collage con ayuda de ChatGPT.}
+
+    \label{fig:comparacion_registro}
+\end{figure}
+
+MyFitnessPal y Cronometer concentraron la configuración
+en la introducción de datos físicos, objetivos y datos
+de cuenta. Yazio amplió este proceso con preguntas
+sobre motivaciones, experiencias previas, hábitos
+alimentarios y entorno personal.
+
+Esta diferencia permite identificar la conveniencia
+de solicitar durante la configuración inicial únicamente
+la información necesaria para comenzar a utilizar
+la aplicación, dejando otras opciones de personalización
+para un momento posterior.
+\subsection{Conclusiones del análisis competitivo}
+\label{subsec:conclusiones_competencia}
+
+El análisis competitivo permitió identificar varias
+necesidades que se tendrán en cuenta durante el
+desarrollo de Foodex.
+
+En primer lugar, las dificultades observadas al buscar
+determinados productos justifican orientar inicialmente
+el catálogo alimentario \textbf{a productos comercializados
+en España}. Se buscará facilitar su identificación
+mediante denominaciones claras, marcas reconocibles
+y datos nutricionales de procedencia conocida.
+
+En segundo lugar, se considera importante \textbf{simplificar
+la experiencia de usuario}. Para ello, se procurará
+\textbf{reducir las preguntas solicitadas} durante la
+configuración inicial a las estrictamente necesarias,
+evitando procesos de registro excesivamente largos.
+
+Asimismo, se buscará \textbf{diseñar una interfaz compacta
+y clara que facilite las tareas habituales}, especialmente
+la búsqueda de alimentos, la selección de cantidades
+y la modificación de los registros realizados.
+
+Estas observaciones servirán como punto de partida
+para definir y priorizar los requisitos de Foodex.
+
+
+
+% =====================================================
+% 2. INVESTIGACIÓN DE FUENTES DE DATOS NUTRICIONALES
+% =====================================================
+\newpage
+\section{Investigación de fuentes de datos nutricionales}
+\label{sec:fuentes_nutricionales}
+
+Tras el análisis competitivo, inicié una investigación
+sobre las fuentes de información nutricional disponibles
+para construir el catálogo alimentario de Foodex.
+
+Me centré especialmente en los productos comercializados
+en España y en la posibilidad de obtener información
+facilitada directamente por fabricantes y distribuidores.
+
+Durante esta investigación identifiqué NUTRIFEN,
+desarrollada por la Fundación Española de la Nutrición
+en colaboración con AECOC, y las plataformas
+AECOC MEDIA y AECOC DATA.
+
+NUTRIFEN proporciona información nutricional,
+ingredientes y alérgenos de productos del mercado
+español. Por su parte, AECOC MEDIA dispone de
+mecanismos de integración para intercambiar
+información estructurada de productos.
+
+Aunque estas alternativas resultan interesantes,
+la documentación pública consultada no permite
+confirmar que sus datos puedan incorporarse
+libremente a una base de datos propia.
+
+Por tanto, antes de seleccionar una fuente,
+consideré necesario investigar las condiciones
+de acceso, almacenamiento y reutilización,
+incluida la posibilidad de obtener una autorización
+para su utilización académica.
+
+\subsection{Consultas a organismos y empresas}
+\label{subsec:consultas_fuentes}
+
+Durante la investigación de fuentes de información
+nutricional, contacté con diferentes organismos y empresas
+para conocer las posibilidades de acceso, integración y
+reutilización de datos de productos alimentarios
+comercializados en España.
+
+\subsubsection{Fundación Española de la Nutrición (FEN)}
+
+El 11 de noviembre de 2026 recibí una respuesta de la
+Fundación Española de la Nutrición (FEN) sobre las
+posibilidades de integración de su base de datos NUTRIFEN
+en Foodex.
+
+La FEN confirmó que la consulta de NUTRIFEN es gratuita
+y de acceso libre a través de su página web.
+
+Sin embargo, para obtener información sobre las condiciones
+de integración y reutilización de los datos, me remitieron
+al responsable de Seguridad Alimentaria y Calidad de AECOC.
+
+\subsubsection{AECOC}
+
+El 23 de noviembre de 2026 recibí una respuesta de AECOC
+en relación con la posibilidad de integrar información
+procedente de NUTRIFEN y AECOC MEDIA.
+
+La organización explicó que los datos de AECOC MEDIA
+proceden de las empresas alimentarias que los publican
+y que su utilización está sujeta a condiciones
+contractuales y restricciones de reutilización.
+
+Asimismo, indicó que la integración solicitada para
+Foodex no encajaba en los usos autorizados de su
+base de datos.
+
+Por este motivo, descarté NUTRIFEN y AECOC MEDIA como
+fuentes de importación para el prototipo, al no disponer
+de la autorización necesaria.
+
+\subsubsection{Mercadona}
+
+Posteriormente, contacté con Mercadona para investigar
+la posibilidad de incorporar información nutricional
+de productos comercializados en sus establecimientos.
+
+El 24 de noviembre de 2026 recibí una respuesta en la
+que la empresa agradeció mi interés académico y me
+remitió a la información disponible en su página web.
+
+No obstante, la respuesta no aclaró si estaba permitido
+descargar, almacenar o reutilizar los datos nutricionales
+en una aplicación independiente.
+
+Por tanto, no consideré dicha comunicación como una
+autorización para incorporar su catálogo a Foodex.
+
+\subsubsection{Conclusiones de las consultas}
+
+Las consultas realizadas permitieron comprobar que
+la disponibilidad pública de información nutricional
+no implica necesariamente que pueda reutilizarse en
+una aplicación propia.
+
+En consecuencia, decidí continuar investigando fuentes
+de datos nutricionales de productos comercializados
+en España, priorizando la fiabilidad de la información,
+su procedencia y las condiciones de reutilización.
+
+La selección definitiva de las fuentes permanece
+pendiente de los resultados de esta investigación.
+
+
+\subsubsection{Conclusiones de las consultas}
+
+Las consultas realizadas permitieron comprobar que
+la disponibilidad pública de información nutricional
+no implica necesariamente que pueda reutilizarse en
+una aplicación propia.
+
+En consecuencia, decidí continuar investigando fuentes
+de datos nutricionales de productos comercializados
+en España, priorizando la fiabilidad de la información,
+su procedencia y las condiciones de reutilización.
+
+La selección definitiva de las fuentes permanece
+pendiente de los resultados de esta investigación.
+
+
+\subsection{Evaluación técnica de AESAN}
+\label{subsec:evaluacion_aesan}
+
+Para comprobar la viabilidad de una fuente de datos que
+incluyera productos comerciales del mercado español, realicé
+una investigación técnica sobre el conjunto de datos de la
+Agencia Española de Seguridad Alimentaria y Nutrición
+(AESAN)~\cite{aesan_datos}. Su información procede de
+etiquetas recopiladas entre agosto y noviembre de 2022,
+aunque la publicación del conjunto de datos es posterior
+\cite{aesan_informe}.
+
+La prueba consistió en examinar el fichero
+\texttt{BasedatosWeb.xlsx}, contrastar su estructura con
+el informe metodológico y comprobar la integridad de
+sus identificadores y valores nutricionales. El trabajo
+quedó registrado en la incidencia \texttt{\#1} de Foodex
+y se documentó en el informe técnico
+\texttt{docs/investigacion/aesan.md}.
+
+\subsubsection{Cobertura e información disponible}
+
+El análisis identificó 29.575 registros en la hoja
+\texttt{Tabla1}. Todos sus identificadores EAN/GTIN
+superaron la comprobación del dígito de control y no
+se encontraron identificadores repetidos dentro de
+esa hoja. El conjunto comprende 20 categorías y 94
+subcategorías; aproximadamente el 47,7\% de los
+registros corresponde a marcas de distribución.
+
+El 94,4\% de los productos de \texttt{Tabla1}
+presentaba valores numéricos en los ocho campos
+nutricionales principales examinados: energía en
+kilojulios y kilocalorías, grasas, grasas saturadas,
+hidratos de carbono, azúcares, proteínas y sal.
+Esta completitud de campos no demuestra por sí sola
+la exactitud de los valores declarados.
+
+\subsubsection{Limitaciones detectadas}
+
+Una de las principales dificultades fue la existencia
+de dos hojas con versiones parcialmente diferentes del
+catálogo: \texttt{DATOS}, visible, con 29.573 registros,
+y \texttt{Tabla1}, oculta, con 29.575. Ambas comparten
+29.571 identificadores, pero presentan diferencias en
+los valores nutricionales de 1.138 productos. La
+investigación no permitió determinar cuál de las dos
+hojas debe considerarse la versión de referencia.
+
+El informe metodológico describe procedimientos de
+depuración e imputación de ciertos valores
+\cite{aesan_informe}. Sin embargo, en el archivo
+analizado no se identifica qué celdas concretas
+fueron modificadas de ese modo. Tampoco existe un
+campo que indique para cada producto si los valores
+corresponden a 100~g o 100~ml; el tamaño de ración
+no está informado. Las comprobaciones automáticas
+marcaron alrededor del 2,2\% de los registros por
+posibles incoherencias internas, que requerirían
+revisión antes de considerarse errores confirmados.
+
+A estas limitaciones se añade la antigüedad de los
+datos: un producto registrado en 2022 puede haber
+sido reformulado o retirado del mercado. Por ello,
+no sería correcto presentar todo el catálogo como
+verificado o actualizado a 2026.
+
+La investigación concluyó con la recomendación
+\textbf{investigar más}. En noviembre de 2026 remití
+una consulta a AESAN para aclarar la hoja de referencia,
+la identificación de los valores imputados y la
+posibilidad de nuevas ediciones. La respuesta estaba
+pendiente al cerrar esta versión del documento.
+
+\subsection{Evaluación técnica de TABULA 3.0}
+\label{subsec:evaluacion_tabula}
+
+Como segunda alternativa examiné TABULA 3.0, una base
+de datos de productos comercializados en España
+elaborada por la Universidad San Pablo CEU
+\cite{tabula_presentacion}. El estudio, registrado en
+la incidencia \texttt{\#4}, incluyó la revisión de la
+información pública, sus condiciones de uso y una
+muestra aleatoria de 200 fichas. Sus resultados se
+recogieron en \texttt{docs/investigacion/tabula.md}.
+
+Se identificaron 10.013 fichas de producto. En las
+200 fichas de la muestra estaban disponibles los ocho
+campos nutricionales principales. TABULA también
+ofrece otros datos, como fibra, micronutrientes e
+información sobre ingredientes, aunque su presencia
+no es uniforme. La inspección de identificadores
+publicados mostró que aproximadamente el 75\%
+correspondía a códigos GTIN válidos.
+
+No se encontró un mecanismo público de descarga que
+incluyera los nutrientes ni una API oficial adecuada
+para importar los registros de forma estructurada.
+Tampoco se pudo identificar la fecha de obtención
+del etiquetado de cada producto. Las condiciones
+publicadas establecen restricciones para determinados
+usos de los datos electrónicos, por lo que no se
+consideró autorizada su integración en una API propia
+sin una aclaración expresa de los responsables
+\cite{tabula_aviso}.
+
+\subsubsection{Contraste entre ambas fuentes}
+
+En una comprobación preliminar, registrada en la
+incidencia \texttt{\#3}, seleccioné tres productos
+presentes en AESAN: un yogur natural Danone, un pan
+de molde Bimbo y unas salchichas Frankfurt Campofrío.
+No encontré sus mismos EAN en TABULA, por lo que
+contrasté fichas de productos equivalentes, sin
+considerarlos coincidencias inequívocas de una misma
+presentación comercial.
+
+En cinco pares comparados coincidieron los valores de
+kilocalorías, grasas, grasas saturadas, hidratos de
+carbono, azúcares y proteínas. Se observaron algunas
+diferencias en kilojulios, sal y fibra. Estas
+coincidencias son compatibles con una transcripción
+coherente de las etiquetas, pero no permiten demostrar
+que la información corresponda a formulaciones
+actuales ni que una fuente sea más exacta que la otra.
+
+El estudio de TABULA también finalizó con la
+recomendación \textbf{investigar más}: ofrece una
+alternativa relevante, pero su acceso estructurado y
+las condiciones de integración siguen sin estar
+resueltos.
+
+\subsection{Elección provisional de la fuente de trabajo}
+\label{subsec:seleccion_provisional_fuente}
+
+A partir de las investigaciones realizadas, decidí
+trabajar provisionalmente con el conjunto de datos
+de AESAN. Esta decisión responde a su cobertura de
+productos del mercado español, la disponibilidad
+del archivo para su análisis local y la presencia
+de identificadores comerciales que permiten estudiar
+búsquedas y consultas de información nutricional.
+
+Además, el aviso legal del organismo contempla la
+reutilización de la información publicada bajo
+condiciones, entre ellas la atribución de la fuente
+y el respeto a su significado, salvo indicación
+específica en contrario~\cite{aesan_aviso}. Queda
+pendiente confirmar con AESAN la aplicación de esas
+condiciones al uso concreto previsto en Foodex.
+
+\textbf{Se trata de una elección para continuar las
+pruebas, no de la integración definitiva del catálogo.}
+Antes de ofrecer los registros como información
+nutricional actual al usuario será necesario resolver,
+o al menos gestionar explícitamente, las diferencias
+entre hojas, los tratamientos estadísticos y la
+vigencia de cada producto. La selección final se
+revisará cuando existan nuevas evidencias.
+\newpage
+\begin{thebibliography}{9}
+
+\bibitem{myfitnesspal_datos}
+MyFitnessPal.
+\textit{Where does MyFitnessPal get its food data?}.
+Disponible en:
+\url{https://support.myfitnesspal.com/hc/en-us/articles/360032271252-Where-does-MyFitnessPal-get-its-food-data}.
+Consultado en noviembre de 2026.
+
+\bibitem{yazio_busqueda}
+Yazio.
+\textit{¿Cómo funciona la búsqueda de alimentos/productos en Yazio?}.
+Disponible en:
+\url{https://help.yazio.com/hc/es/articles/11804332619665}.
+Consultado en noviembre de 2026.
+
+\bibitem{cronometer_fuentes}
+Cronometer.
+\textit{Data Sources}.
+Disponible en:
+\url{https://support.cronometer.com/hc/en-us/articles/360018239472-Data-Sources}.
+Consultado en noviembre de 2026.
+
+\bibitem{aesan_datos}
+Agencia Española de Seguridad Alimentaria y Nutrición.
+\textit{Datos abiertos de alimentos y bebidas}.
+Disponible en:
+\url{https://www.aesan.gob.es/datos-abiertos/alimentos-y-bebidas}.
+Consultado en noviembre de 2026.
+
+\bibitem{aesan_informe}
+Agencia Española de Seguridad Alimentaria y Nutrición.
+\textit{Informe sobre la base de datos de alimentos y bebidas
+comercializados en España en 2022}.
+2025. NIPO 236-25-012-2.
+Disponible en:
+\url{https://www.aesan.gob.es/dam/jcr:c0653dfc-cf6d-44e9-a0ac-c29e0897f64a/INFORME_SOBRE_LA_BASE_DE_DATOS.pdf}.
+
+\bibitem{aesan_aviso}
+Agencia Española de Seguridad Alimentaria y Nutrición.
+\textit{Aviso legal}.
+Disponible en: \url{https://www.aesan.gob.es/aviso-legal}.
+Consultado en noviembre de 2026.
+
+\bibitem{tabula_presentacion}
+Instituto Universitario CEU Alimentación y Sociedad.
+\textit{TABULA: presentación de la base de datos}.
+Disponible en:
+\url{https://ias.ceu.es/tabula-bbdd/presentacion/}.
+Consultado en noviembre de 2026.
+
+\bibitem{tabula_aviso}
+Instituto Universitario CEU Alimentación y Sociedad.
+\textit{Aviso legal y condiciones de utilización}.
+Disponible en: \url{https://ias.ceu.es/aviso-legal/}.
+Consultado en noviembre de 2026.
+\end{thebibliography}
+\end{document}
