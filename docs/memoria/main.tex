@@ -480,6 +480,71 @@ la identificación de los valores imputados y la
 posibilidad de nuevas ediciones. La respuesta estaba
 pendiente al cerrar esta versión del documento.
 
+\subsubsection{Respuesta de AESAN y solicitud de reutilización}
+\label{subsubsec:aesan_respuesta}
+
+El 3 de diciembre de 2026 recibí la respuesta del servicio
+de Información de AESAN. La agencia indicó que la única hoja
+que puede reutilizarse es \texttt{DATOS}, que constituye
+además la versión oficial vigente, y que su información
+corresponde a alimentos y bebidas comercializados en España
+durante 2022.
+
+Esta respuesta resolvió la duda sobre la hoja de referencia.
+A partir de ese momento, el análisis se basará en
+\texttt{DATOS}, con 29.573 registros, y se descartará
+\texttt{Tabla1}. Esto supone prescindir de los campos de
+fabricante y submarca, presentes solo en la hoja oculta.
+
+Las otras dos cuestiones siguieron abiertas. Sobre los
+valores imputados, AESAN remitió a los criterios de
+depuración descritos en el informe metodológico
+\cite{aesan_informe}, sin señalar ningún campo que los
+identifique en el archivo. Sobre nuevas ediciones, indicó
+que publicará en su página web la información de futuras
+recogidas de datos y su metodología, sin precisar fechas.
+
+AESAN indicó también que la reutilización debe solicitarse
+mediante el procedimiento «Reutilización de la información
+del sector público» de la sede electrónica del Ministerio
+de Derechos Sociales, Consumo y Agenda 2030
+\cite{dsca_reutilizacion}. Por tanto, el aviso legal del
+portal \cite{aesan_aviso} no basta para dar por resuelto
+el uso previsto en Foodex.
+
+Antes de presentar la solicitud revisé las condiciones
+generales de reutilización publicadas en la sede del
+ministerio \cite{sede_condiciones}. Estas condiciones
+permiten el uso comercial y no comercial, así como
+modificar, adaptar o combinar la información. A cambio,
+exigen no desnaturalizar su sentido, citar la fuente y la
+fecha de actualización y no sugerir que la Administración
+participa, patrocina o apoya la reutilización. No obstante,
+la página data de 2013, menciona un ministerio con otra
+denominación y prevé que algunos conjuntos de datos se
+reutilicen solo previa solicitud.
+
+El 3 de diciembre de 2026 preparé la solicitud en la
+sede electrónica, que al cerrar esta versión del documento
+estaba pendiente de firma y registro. En ella se pide
+autorización para reutilizar la hoja \texttt{DATOS} con
+fines comerciales y no comerciales, y que se confirmen las
+condiciones aplicables, incluida la fórmula de cita vigente.
+También se pregunta si existe algún campo que distinga los valores
+de la etiqueta de los asignados durante la depuración y
+si está prevista una versión más reciente de la base de
+datos.
+
+Estas comprobaciones tienen dos consecuencias para el
+diseño de Foodex. Por un lado, los valores originales de
+AESAN se conservarán separados de cualquier cálculo propio,
+como los valores por ración, para no alterar su sentido.
+Por otro, la aplicación no presentará los datos como
+avalados por AESAN ni por el ministerio. La elección de
+AESAN como fuente de trabajo, descrita en la
+Sección~\ref{subsec:seleccion_provisional_fuente}, mantiene
+su carácter provisional hasta recibir la respuesta.
+
 \subsection{Evaluación técnica de TABULA 3.0}
 \label{subsec:evaluacion_tabula}
 
@@ -609,6 +674,20 @@ Agencia Española de Seguridad Alimentaria y Nutrición.
 \textit{Aviso legal}.
 Disponible en: \url{https://www.aesan.gob.es/aviso-legal}.
 Consultado en noviembre de 2026.
+
+\bibitem{dsca_reutilizacion}
+Ministerio de Derechos Sociales, Consumo y Agenda 2030.
+\textit{Reutilización de la información del sector público}.
+Sede electrónica. Disponible en:
+\url{https://dsca.sede.gob.es/procedimiento/portada?idProc=100671}.
+Consultado en diciembre de 2026.
+
+\bibitem{sede_condiciones}
+Ministerio de Sanidad, Consumo y Bienestar Social.
+\textit{Condiciones generales de reutilización}.
+Disponible en:
+\url{https://sede.mscbs.gob.es/datosabiertos/condiciones.htm}.
+Consultado en diciembre de 2026.
 
 \bibitem{tabula_presentacion}
 Instituto Universitario CEU Alimentación y Sociedad.
