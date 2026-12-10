@@ -20,6 +20,9 @@ avance el proyecto.
   - [TABULA 3.0](docs/investigacion/tabula.md): tablas de composición del IuAyS-CEU (#4).
   - [BEDCA y raciones](docs/investigacion/bedca.md): base de datos española de composición de alimentos y fuentes oficiales de raciones (#12).
   - [Reutilización de BEDCA](docs/investigacion/bedca-licencia.md): régimen legal de reutilización y versión de BEDCA (#15).
+- [`docs/requisitos/`](docs/requisitos/): requisitos del MVP.
+  - [Historias de usuario](docs/requisitos/historias-usuario.md) (#17).
+  - [Requisitos no funcionales](docs/requisitos/requisitos-no-funcionales.md) (#17).
 
 ## Autor
 
