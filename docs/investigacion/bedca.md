@@ -222,6 +222,8 @@ fusionarlo. Así no se mezclan datos distintos (P6).
 
 ### Frescos: **INVESTIGAR MÁS**
 
+> Régimen de reutilización y versión: ver [bedca-licencia.md](bedca-licencia.md) (#15).
+
 **A favor:**
 - Cubre la mayor parte de los frescos más registrados en AESAN: 15 de 20 en
   crudo y el 80,8 % de sus registros.
