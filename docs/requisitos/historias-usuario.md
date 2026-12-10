@@ -44,21 +44,21 @@ enlazan a este fichero; no lo copian. Los requisitos no funcionales están en
 
 | ID | Historia | MoSCoW | Origen | Estado |
 |---|---|---|---|---|
-| HU-01 | Calcular calorías y macros a partir de mis datos | Must | C2, D1 | Criterio de actividad pendiente |
+| HU-01 | Calcular calorías y macros a partir de mis datos | Must | C2, D1 | Porcentajes por defecto pendientes |
 | HU-02 | Cambiar los objetivos calculados | Must | D1 | Lista |
 | HU-03 | Buscar un producto por nombre y marca | Must | C1, C3 | Lista |
-| HU-04 | Escanear el código de barras | Must | F1 | Duda abierta (RC-03) |
+| HU-04 | Escanear el código de barras | Must | F1, D1 | Lista |
 | HU-05 | Encontrar alimentos frescos | Must | F1, D1 | **Bloqueada** |
-| HU-06 | Indicar la cantidad en g, ml o raciones | Must | C3, F3 | Raciones **bloqueadas** |
+| HU-06 | Indicar la cantidad en g, ml o raciones | Must | C3, F3, D1 | Raciones **bloqueadas** (licencia) |
 | HU-07 | Organizar los registros en comidas | Should | D1 | Duda abierta |
 | HU-08 | Modificar o eliminar un registro | Must | C3 | Lista |
 | HU-09 | Ver lo consumido frente al objetivo | Must | — | Lista |
 | HU-10 | Consultar días pasados | Should | — | Lista |
 | HU-11 | Ver la fuente y la fecha de cada dato | Must | L1, N1 | Lista |
 | HU-12 | Distinguir un valor que falta o es estimado | Should | F2, N1 | Un criterio **bloqueado** |
-| HU-13 | Tener una cuenta | Must | D1 | Duda abierta |
+| HU-13 | Tener una cuenta | Must | D1 | Lista |
 | HU-17 | Importar una fuente oficial con su referencia | Must | L1 | Lista |
-| HU-18 | Detectar duplicados al importar | Must | D1 | Regla entre fuentes pendiente |
+| HU-18 | Detectar duplicados al importar | Must | D1 | Lista |
 
 ## 4. Historias del MVP
 
@@ -74,11 +74,23 @@ mis datos, **para** empezar sin saber de nutrición.
 1. Dado un usuario de 18 años o más que indica sexo, edad, peso, altura y nivel
    de actividad, cuando termina la configuración, entonces la app muestra un
    objetivo de energía = gasto en reposo × factor de su nivel de actividad.
+   Los factores son los niveles de actividad física (PAL) de EFSA (2013):
+
+   | Nivel | PAL |
+   |---|---|
+   | Poco activo (sedentario) | 1,4 |
+   | Moderadamente activo | 1,6 |
+   | Activo | 1,8 |
+   | Muy activo | 2,0 |
 2. El gasto en reposo se calcula con la ecuación de Mifflin-St Jeor (1990):
    10 × peso (kg) + 6,25 × altura (cm) − 5 × edad (años), más 5 en hombres y
    menos 161 en mujeres. **Casos calculados a mano:**
    - Hombre de 30 años, 80 kg y 180 cm → 1.780 kcal/día.
    - Mujer de 30 años, 60 kg y 165 cm → 1.320,25 kcal/día.
+
+   Con el factor de actividad (criterio 1):
+   - El hombre anterior, moderadamente activo → 1.780 × 1,6 = 2.848 kcal/día.
+   - La mujer anterior, poco activa → 1.320,25 × 1,4 = 1.848,35 kcal/día.
 3. Dado el objetivo de energía, entonces el reparto por defecto queda dentro de
    los intervalos de EFSA (2010): hidratos entre el 45 y el 60 % de la energía y
    grasas entre el 20 y el 35 %.
@@ -90,13 +102,21 @@ mis datos, **para** empezar sin saber de nutrición.
 6. La pantalla de resultados avisa de que el cálculo es orientativo y no
    sustituye el consejo de un profesional.
 
-**Pendiente de decidir:**
-- La tabla de factores de actividad y su fuente.
-- Los porcentajes por defecto dentro de los intervalos de EFSA.
+**Pendiente de decidir:** los porcentajes por defecto dentro de los intervalos
+de EFSA.
 
-Sin la tabla de factores, el criterio 1 no se puede comprobar.
+**Duda abierta:** EFSA (2013) multiplica sus factores por el gasto en reposo de
+las ecuaciones de Henry (2005), no por el de Mifflin-St Jeor. Usar sus factores
+con Mifflin-St Jeor mezcla dos métodos. Hay que decidir si se mantiene
+Mifflin-St Jeor o se cambia a Henry (2005).
 
 **Notas:**
+- EFSA 2013: energía, *EFSA Journal* 2013;11(1):3005
+  (<https://www.efsa.europa.eu/en/efsajournal/pub/3005>). **Lo sé** (resumen
+  del dictamen): los PAL 1,4, 1,6, 1,8 y 2,0 y el uso de Henry (2005). **Lo
+  supongo:** los nombres de los niveles; el resumen solo asocia 1,4 a
+  «sedentario» y los demás a estilos de vida «moderadamente activo» y «activo».
+  Hay que comprobarlos en el texto completo.
 - EFSA 2010: carbohidratos y grasas
   (<https://www.efsa.europa.eu/en/press/news/nda100326>).
 - EFSA 2012: proteína, *EFSA Journal* 2012;10(2):2557
@@ -164,20 +184,17 @@ adaptarlos a lo que me diga un profesional.
 **Como** usuario, **quiero** escanear el código de barras del envase, **para**
 registrar sin escribir.
 
-**Prioridad:** Must · **Origen:** F1
+**Prioridad:** Must · **Origen:** F1, D1
 
 **Criterios de aceptación:**
 
 1. Dado un EAN que está en el catálogo, cuando el usuario lo escanea, entonces
    la app abre la ficha de ese producto.
 2. Dado un EAN que no está en el catálogo, cuando el usuario lo escanea,
-   entonces la app dice que no lo tiene y **no ofrece crearlo** (RC-03).
+   entonces la app dice que no lo tiene y **no ofrece crearlo** (regla RC-03, apartado 7).
 3. Dado un código que no es un EAN válido (dígito de control incorrecto),
    entonces la app lo indica en lugar de buscarlo.
 4. **Caso de prueba:** los EAN del caso 3 de HU-03 abren su producto.
-
-**Duda abierta:** «RC-03» no está definido en ningún documento del repo. Hay que
-decir qué es y dónde vive.
 
 ### HU-05 · Encontrar alimentos frescos
 
@@ -210,11 +227,13 @@ documentada o para el spike de fuentes extranjeras abiertas (CIQUAL, USDA).
 **Como** usuario, **quiero** indicar la cantidad en gramos, mililitros o
 raciones, **para** que las cifras sean las mías.
 
-**Prioridad:** Must · **Origen:** C3, F3
+**Prioridad:** Must · **Origen:** C3, F3, D1
 
-**Bloqueada por (solo las raciones):** la decisión del dueño entre el plan B
-(raciones del usuario en gramos) y la tabla del Ministerio de Sanidad
-(`bedca.md`, apartado 7).
+**Decisión (D1):** las raciones salen de la tabla del Ministerio de Sanidad
+(`bedca.md`, apartado 7, opción A).
+
+**Bloqueada por (solo las raciones):** aclarar la licencia de esa tabla. **No lo
+sé:** si se puede reutilizar en la app; `bedca.md` lo deja como condición.
 
 **Criterios de aceptación:**
 
@@ -226,8 +245,14 @@ raciones, **para** que las cifras sean las mías.
 3. Dado un alimento con valores por 100 g, entonces la app no ofrece mililitros,
    y al revés. No hay conversión entre masa y volumen sin densidad de una fuente.
 4. Los cálculos no modifican el valor original guardado del catálogo (L1).
-5. *(Bloqueado)* Dada una ración, entonces la app la convierte a gramos según
-   la opción que se decida.
+5. *(Bloqueado)* Dado un alimento de un grupo de la tabla del Ministerio,
+   cuando el usuario elige «ración», entonces la app muestra la ración
+   orientativa de su grupo con su rango en gramos y la fuente, y el usuario
+   confirma los gramos antes de registrar. La tabla da rangos por grupo, no un
+   valor por alimento, así que la app no elige un número dentro del rango por
+   su cuenta (P6).
+6. *(Bloqueado)* Dado un alimento sin grupo en la tabla, entonces la app no
+   ofrece raciones, solo gramos o mililitros.
 
 ### HU-07 · Organizar en comidas
 
@@ -346,9 +371,15 @@ si cambio de móvil.
 3. Dado un usuario que borra su cuenta, entonces se borran sus datos personales
    (RNF-05).
 
-**Duda abierta:** ¿la cuenta es obligatoria desde el inicio o se crea después?
-Si es obligatoria, alarga la configuración (C2, RNF-02) y necesita conexión
-(RNF-01).
+4. Dado un usuario sin cuenta, cuando abre la app por primera vez, entonces
+   tiene que crear una cuenta o iniciar sesión antes de registrar nada. La
+   cuenta es obligatoria (D1).
+
+**Consecuencias:**
+- Las pantallas de la cuenta cuentan en el límite de la configuración inicial
+  (RNF-02).
+- El alta y el primer inicio de sesión necesitan conexión. Después se aplica
+  RNF-01.
 
 ### HU-17 · Importar una fuente oficial
 
@@ -359,7 +390,8 @@ valores originales y su referencia, **para** poder rastrear cada dato.
 
 **Criterios de aceptación:**
 
-1. Solo se importa una fuente que cumpla las cuatro condiciones:
+1. Solo se importa una fuente que cumpla las cuatro condiciones (RC-03,
+   apartado 7):
    - un responsable oficial o científico;
    - una metodología publicada;
    - una licencia o autorización para el uso previsto;
@@ -392,8 +424,13 @@ que no haya dos fichas del mismo producto.
    `DATOS` (`aesan.md`, apartado 3.3).
 3. Dado un posible duplicado, entonces lo revisa una persona antes de
    fusionarlo. No se mezclan valores automáticamente (P6).
-4. *(Pendiente)* Entre fuentes sin EAN común (BEDCA): según la regla que se
-   decida a partir de la propuesta de P19 (`bedca.md`, apartado 5).
+4. Entre fuentes sin EAN común (por ejemplo, AESAN y BEDCA): se señala como
+   posible duplicado la pareja que cumple las cuatro reglas de P19
+   (`bedca.md`, apartado 5): mismo nombre base normalizado y pasado por la
+   tabla de sinónimos, mismo grupo, mismo estado y nutrientes compatibles
+   cuando las dos fuentes los tienen. Lo revisa una persona (criterio 3).
+   **Caso:** «brócoli» de AESAN y «brécol» de BEDCA salen como posible
+   duplicado. Regla aceptada por el dueño (D1).
 
 ## 5. Después del MVP
 
@@ -411,10 +448,14 @@ de su título; hay que revisarla.
 
 | # | Historia | Duda |
 |---|---|---|
-| 1 | HU-04 | Qué es «RC-03» y dónde está definido |
-| 2 | HU-01 | Tabla de factores de actividad y su fuente; porcentajes de macros por defecto |
-| 3 | HU-13 | Cuenta obligatoria desde el inicio o después |
-| 4 | HU-07 | Qué pasa con los registros de una comida borrada |
-| 5 | HU-06 | Raciones: plan B o tabla del Ministerio |
-| 6 | HU-18 | Regla de duplicados entre fuentes |
-| 7 | HU-03 | Confirmar con el EAN del envase que los registros del caso de prueba son los productos exactos |
+| 1 | HU-01 | Porcentajes de macros por defecto |
+| 2 | HU-01 | Mifflin-St Jeor o Henry (2005) con los factores de EFSA (2013) |
+| 3 | HU-07 | Qué pasa con los registros de una comida borrada |
+| 4 | HU-06 | Licencia de la tabla de raciones del Ministerio |
+| 5 | HU-03 | Confirmar con el EAN del envase que los registros del caso de prueba son los productos exactos |
+
+## 7. Reglas del catálogo
+
+| ID | Regla | Cómo se comprueba | Historias | Origen |
+|---|---|---|---|---|
+| RC-03 | El catálogo solo tiene alimentos que vienen de una fuente oficial. El usuario no puede añadir productos por su cuenta | Revisar que ninguna pantalla permite crear un alimento; prueba: un EAN que no está en el catálogo no ofrece crearlo (HU-04, criterio 2); toda ficha tiene fuente (HU-11) | HU-04, HU-11, HU-17 | D1 |
