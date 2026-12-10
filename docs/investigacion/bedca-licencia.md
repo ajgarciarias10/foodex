@@ -67,13 +67,24 @@ artículo 10 de la Ley 37/2007. Ese artículo dice:
   (art. 10.6). Esa respuesta diría qué valores se pueden usar y cuáles no.
 - **Si no responde en plazo, la solicitud se entiende denegada** (art. 10.8).
 
-Esto encaja con lo que AESAN respondió para su base de 2022 (#10): que la
-reutilización se pide por sede electrónica.
+Esto encaja con lo que AESAN respondió para su base de 2022 (#10): la
+reutilización se pide con el procedimiento «Reutilización de la información del
+sector público» de la sede electrónica del Ministerio de Derechos Sociales,
+Consumo y Agenda 2030
+(<https://dsca.sede.gob.es/procedimiento/portada?idProc=100671>).
 
-**Lo supongo:** el correo de #14 a `bedca.adm@gmail.com` sirve para preguntar
-dudas técnicas, pero no inicia el procedimiento de la ley. La autorización para
-una app pública debería pedirse por la sede electrónica, como solicitud del
-artículo 10.
+**Lo sé**, por la memoria del TFG (#10): el **03/12/2026** el dueño presentó por
+esa vía una solicitud para reutilizar la hoja `DATOS` de **AESAN 2022**, con
+fines comerciales y no comerciales. **Esa solicitud no menciona BEDCA.**
+
+**Lo supongo:**
+- El plazo de 20 días cuenta en días hábiles (Ley 39/2015). Para la solicitud
+  del 03/12/2026, vencería hacia principios de enero de 2027, o 20 días hábiles
+  más si AESAN lo amplía. Si no hay respuesta en plazo, se entiende denegada
+  (art. 10.8).
+- El correo de #14 a `bedca.adm@gmail.com` sirve para preguntar dudas técnicas,
+  pero no inicia el procedimiento de la ley. Para BEDCA haría falta una
+  solicitud propia por la misma vía.
 
 ## 5. Otras observaciones
 
@@ -103,10 +114,12 @@ artículo 10.
 **Pasos propuestos, cada uno con su ticket o en el que ya existe y con
 aprobación:**
 
-1. **Ampliar #14:** además del correo, presentar en la sede electrónica de AESAN
-   una **solicitud de reutilización del artículo 10**. Debe identificar BEDCA
-   como documento, decir que los fines son de una app de nutrición (primero
-   académica y después pública) y preguntar qué valores tienen derechos de
-   terceros.
-2. **Spike aparte:** fuentes oficiales extranjeras con licencia abierta para los
+1. **Ampliar #14:** además del correo, presentar una **solicitud de
+   reutilización del artículo 10 para BEDCA**, por el mismo procedimiento que la
+   de AESAN 2022 del 03/12/2026. Debe identificar BEDCA como documento, decir que
+   los fines son de una app de nutrición (primero académica y después pública) y
+   preguntar qué valores tienen derechos de terceros.
+2. **Vigilar el plazo** de la solicitud de AESAN 2022 (apartado 4): si vence sin
+   respuesta, decidir si se reclama o se recurre.
+3. **Spike aparte:** fuentes oficiales extranjeras con licencia abierta para los
    frescos (CIQUAL, USDA), como alternativa si AESAN deniega o no responde.
