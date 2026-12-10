@@ -19,6 +19,7 @@ avance el proyecto.
   - [AESAN 2022](docs/investigacion/aesan.md): base de datos de alimentos y bebidas comercializados en España (#1).
   - [TABULA 3.0](docs/investigacion/tabula.md): tablas de composición del IuAyS-CEU (#4).
   - [BEDCA y raciones](docs/investigacion/bedca.md): base de datos española de composición de alimentos y fuentes oficiales de raciones (#12).
+  - [Reutilización de BEDCA](docs/investigacion/bedca-licencia.md): régimen legal de reutilización y versión de BEDCA (#15).
 
 ## Autor
 
