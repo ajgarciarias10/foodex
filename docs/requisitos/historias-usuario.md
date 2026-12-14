@@ -30,7 +30,7 @@ enlazan a este fichero; no lo copian. Los requisitos no funcionales están en
 
 | Clave | Qué es | Fuente |
 |---|---|---|
-| C1 | Los productos españoles son difíciles de encontrar en la competencia | Memoria del TFG, «Evaluación de la competencia» (`docs/memoria/main.tex`) |
+| C1 | Los productos españoles son difíciles de encontrar en la competencia | Memoria del TFG (Overleaf, véase el [README](../../README.md#memoria-del-tfg)), «Evaluación de la competencia» |
 | C2 | Configuraciones iniciales largas: Yazio 75 pantallas, MyFitnessPal 16, Cronometer 7 | Ídem |
 | C3 | Interfaz compacta para lo habitual: buscar, elegir cantidad y modificar | Ídem, «Conclusiones del análisis competitivo» |
 | F1 | AESAN 2022: EAN en el 100 % de los registros, pero faltan los frescos | [aesan.md](../investigacion/aesan.md) (#1) |

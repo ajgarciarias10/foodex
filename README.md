@@ -24,6 +24,14 @@ avance el proyecto.
   - [Historias de usuario](docs/requisitos/historias-usuario.md) (#17).
   - [Requisitos no funcionales](docs/requisitos/requisitos-no-funcionales.md) (#17).
 
+## Memoria del TFG
+
+La memoria se escribe en Overleaf, en el proyecto privado «TFG- Foodex» del
+autor. No se guarda una copia en este repositorio, para que no haya dos
+versiones (P8). Las historias de usuario del apéndice se copian de
+[`docs/requisitos/historias-usuario.md`](docs/requisitos/historias-usuario.md)
+en `develop`, y el apéndice anota el commit del que salen.
+
 ## Autor
 
 Antonio José García Arias
