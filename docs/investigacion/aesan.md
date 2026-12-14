@@ -6,6 +6,7 @@
 | Rama | `feature/1-spike-aesan` |
 | Fecha de la investigación | 27 y 28/11/2026 |
 | Alcance | Solo viabilidad. No autoriza integrar AESAN, importar datos ni cambiar la arquitectura |
+| Actualización | 14/12/2026: resolución de AESAN del 11/12/2026 (#24). Ver el [apartado 10](#10-actualización-resolución-de-aesan-11122026); prevalece sobre lo anterior donde lo contradiga |
 | Script | [`scripts/spikes/explorar_aesan.py`](../../scripts/spikes/explorar_aesan.py) (solo lectura, biblioteca estándar de Python) |
 
 Cada respuesta lleva su grado de certeza, según la norma A2 de `AGENTS.md`:
@@ -333,3 +334,81 @@ a la norma de que los nutrientes salgan de un dato verificado:
 
 Una recomendación USAR futura no autorizaría la integración: esa decisión
 necesita una aprobación aparte.
+
+## 10. Actualización: resolución de AESAN (11/12/2026)
+
+Esta sección se añade después del spike y no reescribe los apartados 1–9, que
+quedan como estaban el 28/11/2026.
+
+### 10.1 Qué pasó
+
+| Fecha | Hecho |
+|---|---|
+| 03/12/2026 | AESAN responde por correo: la reutilización se pide por la sede del Ministerio de Derechos Sociales, Consumo y Agenda 2030, y la única hoja reutilizable es `DATOS` |
+| 03/12/2026 | El dueño presenta la solicitud por la sede. Registro REGAGE26e00103330824 |
+| 04/12/2026 | La solicitud se admite a trámite |
+| 11/12/2026 | Resolución de la Dirección Ejecutiva de AESAN: **autoriza el uso** |
+
+La resolución y los justificantes contienen datos personales del dueño y no se
+suben al repositorio (repo público). Se citan por su número de registro.
+
+### 10.2 Lo que dice la resolución
+
+**Lo sé** (resolución de 11/12/2026):
+
+- Los datos son de uso libre. Se autoriza el uso **comercial y no comercial**.
+  **No se aplican tarifas.**
+- Condiciones:
+  1. No alterar el contenido de la información, incluidos sus metadatos.
+  2. No desnaturalizar su sentido.
+  3. Citar como fuente la Base de datos de alimentos y bebidas comercializados
+     en España en 2022.
+  4. Mencionar la fecha de la última actualización.
+  5. No indicar, sugerir ni insinuar que AESAN participa, patrocina o apoya la
+     reutilización.
+- Además, hay que dejar claro que:
+  - los datos son de productos del mercado español en 2022 y pueden haber
+    cambiado desde entonces (composición, marca, nombre comercial, productos
+    retirados…);
+  - la recogida la hizo una empresa externa, a partir del etiquetado y de sus
+    propios archivos en el momento de la recogida.
+- **Fórmula de cita**, literal: «Base de datos de composición de alimentos y
+  bebidas comercializados en España en 2022. Agencia Española de Seguridad
+  Alimentaria y Nutrición (AESAN). Disponible en:
+  https://www.aesan.gob.es/datosabiertos/alimentos-y-bebidas». Ministerio de
+  Derechos Sociales, Consumo y Agenda 2030.
+- **Ningún campo** distingue los valores de la etiqueta de los asignados durante
+  la depuración. Los criterios están en el informe metodológico.
+- La versión publicada es la más reciente. Las futuras se anunciarán en la web
+  de AESAN y **cada una tendrá las condiciones vigentes cuando se publique**.
+
+### 10.3 Cómo cambian las respuestas y las limitaciones
+
+| Antes (28/11/2026) | Ahora |
+|---|---|
+| P08 · Licencia: aviso legal del portal. **Lo sé** | Resolución de 11/12/2026, con las condiciones de 10.2. **Lo sé** |
+| P09 · ¿TFG y app pública?: **lo supongo** | Autorizado el uso comercial y no comercial. **Lo sé** |
+| Limitación 1 · No se sabe qué hoja es la oficial | Resuelta: `DATOS` (29.573 productos). `Tabla1` se descarta |
+| Limitación 2 · Valores imputados sin distinguir | Confirmada: no hay campo. Foodex aplica solo el criterio 1 de HU-12 a AESAN |
+| Limitación 4 · Datos de 2022 sin fecha de actualización | Sigue. La app tiene que avisar de que son de 2022 (HU-11) |
+| Limitación 7 · Condiciones de reutilización | Fijadas por la resolución (10.2) |
+
+### 10.4 Recomendación
+
+Las tres incertidumbres del apartado 9 están resueltas: la hoja oficial es
+`DATOS`, los valores imputados no se pueden distinguir y cada versión nueva
+tendrá sus propias condiciones. El paso 3 del apartado 9 también está decidido
+(HU-12: en AESAN solo se marca lo desconocido).
+
+**Sigue INVESTIGAR MÁS** solo por el paso 2: comparar unos 30 productos con su
+etiqueta actual para medir cuántos datos siguen vigentes. La licencia ya no es
+un obstáculo. La integración necesita, como antes, una aprobación aparte.
+
+### 10.5 Pendiente
+
+- **Fecha de la última actualización** que hay que mostrar: el servidor da
+  `Last-Modified` 27/11/2025 y los metadatos del Excel, 29/07/2025 (apartado 1).
+  **No lo sé**; se puede preguntar a AESAN.
+- **URL de la fórmula de cita:** dice `datosabiertos`, sin guion, y la página
+  usada en el spike es `datos-abiertos`. **No lo sé** si la primera funciona;
+  hay que comprobarlo antes de usarla.
