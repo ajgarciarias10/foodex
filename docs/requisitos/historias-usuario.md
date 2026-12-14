@@ -472,4 +472,7 @@ Las dos esperan a terceros.
 
 | ID | Regla | Cómo se comprueba | Historias | Origen |
 |---|---|---|---|---|
+| RC-01 | Los nutrientes salen siempre de una fuente. La app solo calcula aritmética (cantidad y ración, regla de tres) y las fórmulas citadas de HU-01 | Pruebas del dominio: cada nutriente mostrado es el valor de la fuente o el resultado de la regla de tres (HU-06, criterios 1 y 4); revisión de que no hay valores fijos en el código | HU-01, HU-06, HU-09 | N1; AGENTS.md §3 |
+| RC-02 | Se citan la fuente y la fecha de cada dato; no se desnaturaliza el dato ni se insinúa el aval del organismo. En AESAN 2022, además, la ficha avisa de que los datos son de 2022 y pueden haber cambiado, y de que la recogida la hizo una empresa externa a partir del etiquetado | HU-11, criterios 1 a 4; revisión de los textos de la app | HU-11, HU-17 | L1; resolución de AESAN del 11/12/2026 ([aesan.md](../investigacion/aesan.md), apartado 10) |
 | RC-03 | El catálogo solo tiene alimentos que vienen de una fuente oficial. El usuario no puede añadir productos por su cuenta | Revisar que ninguna pantalla permite crear un alimento; prueba: un EAN que no está en el catálogo no ofrece crearlo (HU-04, criterio 2); toda ficha tiene fuente (HU-11) | HU-04, HU-11, HU-17 | D1 |
+| RC-04 | Los datos descargados de terceros no se guardan en el repositorio | Revisión humana del diff; más adelante, un check de CI que rechace `.xlsx`, `.pdf` y `.csv` (AGENTS.md §5.6) | HU-17 | AGENTS.md §5.6 |
