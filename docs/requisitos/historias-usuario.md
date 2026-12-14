@@ -44,18 +44,18 @@ enlazan a este fichero; no lo copian. Los requisitos no funcionales están en
 
 | ID | Historia | MoSCoW | Origen | Estado |
 |---|---|---|---|---|
-| HU-01 | Calcular calorías y macros a partir de mis datos | Must | C2, D1 | Porcentajes por defecto pendientes |
+| HU-01 | Calcular calorías y macros a partir de mis datos | Must | C2, D1 | Lista |
 | HU-02 | Cambiar los objetivos calculados | Must | D1 | Lista |
-| HU-03 | Buscar un producto por nombre y marca | Must | C1, C3 | Lista |
+| HU-03 | Buscar un producto por nombre y marca | Must | C1, C3 | Caso de prueba por confirmar |
 | HU-04 | Escanear el código de barras | Must | F1, D1 | Lista |
 | HU-05 | Encontrar alimentos frescos | Must | F1, D1 | **Bloqueada** |
 | HU-06 | Indicar la cantidad en g, ml o raciones | Must | C3, F3, D1 | Raciones **bloqueadas** (licencia) |
-| HU-07 | Organizar los registros en comidas | Should | D1 | Duda abierta |
+| HU-07 | Organizar los registros en comidas | Should | D1 | Lista |
 | HU-08 | Modificar o eliminar un registro | Must | C3 | Lista |
 | HU-09 | Ver lo consumido frente al objetivo | Must | — | Lista |
 | HU-10 | Consultar días pasados | Should | — | Lista |
 | HU-11 | Ver la fuente y la fecha de cada dato | Must | L1, N1 | Lista |
-| HU-12 | Distinguir un valor que falta o es estimado | Should | F2, N1 | Un criterio **bloqueado** |
+| HU-12 | Distinguir un valor que falta o es estimado | Should | F2, N1 | Lista |
 | HU-13 | Tener una cuenta | Must | D1 | Lista |
 | HU-17 | Importar una fuente oficial con su referencia | Must | L1 | Lista |
 | HU-18 | Detectar duplicados al importar | Must | D1 | Lista |
@@ -91,40 +91,51 @@ mis datos, **para** empezar sin saber de nutrición.
    Con el factor de actividad (criterio 1):
    - El hombre anterior, moderadamente activo → 1.780 × 1,6 = 2.848 kcal/día.
    - La mujer anterior, poco activa → 1.320,25 × 1,4 = 1.848,35 kcal/día.
-3. Dado el objetivo de energía, entonces el reparto por defecto queda dentro de
-   los intervalos de EFSA (2010): hidratos entre el 45 y el 60 % de la energía y
-   grasas entre el 20 y el 35 %.
+3. Dado el objetivo de energía, entonces el reparto por defecto es 50 % de
+   hidratos, 30 % de grasas y 20 % de proteína (D1). Queda dentro de los
+   intervalos de EFSA (2010): hidratos entre el 45 y el 60 % de la energía y
+   grasas entre el 20 y el 35 %. Los gramos se calculan con 4 kcal/g para
+   hidratos y proteína y 9 kcal/g para grasas (Reglamento (UE) 1169/2011,
+   anexo XIV). **Casos calculados a mano:**
+   - Hombre del criterio 2, 2.848 kcal/día → 356 g de hidratos, 94,9 g de
+     grasas y 142,4 g de proteína.
+   - Mujer del criterio 2, 1.848,35 kcal/día → 231 g de hidratos, 61,6 g de
+     grasas y 92,4 g de proteína.
 4. Dado el peso del usuario, entonces el objetivo de proteína por defecto no
    baja de la ingesta de referencia de EFSA (2012) para adultos: 0,83 g por kg
-   de peso y día.
+   de peso y día. **Casos:** el hombre de 80 kg necesita al menos 66,4 g y la
+   mujer de 60 kg, 49,8 g; los dos repartos del criterio 3 lo cumplen.
 5. Dado un usuario menor de 18 años, cuando introduce su edad, entonces la app
    no calcula objetivos y le explica por qué.
 6. La pantalla de resultados avisa de que el cálculo es orientativo y no
    sustituye el consejo de un profesional.
 
-**Pendiente de decidir:** los porcentajes por defecto dentro de los intervalos
-de EFSA.
+**Por qué Mifflin-St Jeor y no Henry (2005) (D1):** EFSA (2013) considera
+igual de válidas para adultos sanos en Europa cinco ecuaciones, entre ellas
+Mifflin et al. (1990) y Henry (2005), y aplica sus factores a todas ellas. Para
+sus tablas eligió Henry (2005) «por razones prácticas». Por tanto, usar los
+factores de EFSA con Mifflin-St Jeor es válido.
 
-**Duda abierta:** EFSA (2013) multiplica sus factores por el gasto en reposo de
-las ecuaciones de Henry (2005), no por el de Mifflin-St Jeor. Usar sus factores
-con Mifflin-St Jeor mezcla dos métodos. Hay que decidir si se mantiene
-Mifflin-St Jeor o se cambia a Henry (2005).
+**Limitación conocida:** en la comparación de EFSA con adultos de 60 a 96 años,
+Mifflin-St Jeor acierta dentro de ±10 % en el 33 % de las mujeres y el 57 % de
+los hombres, frente al 73 % y el 71 % de Henry (2005). En mayores de 60 años el
+objetivo puede quedar bajo. Si eso importa, se cambia a Henry (2005).
 
 **Notas:**
 - EFSA 2013: energía, *EFSA Journal* 2013;11(1):3005
-  (<https://www.efsa.europa.eu/en/efsajournal/pub/3005>). **Lo sé** (resumen
-  del dictamen): los PAL 1,4, 1,6, 1,8 y 2,0 y el uso de Henry (2005). **Lo
-  supongo:** los nombres de los niveles; el resumen solo asocia 1,4 a
-  «sedentario» y los demás a estilos de vida «moderadamente activo» y «activo».
-  Hay que comprobarlos en el texto completo.
+  (<https://www.efsa.europa.eu/en/efsajournal/pub/3005>). Los nombres de los
+  niveles salen del resumen y del apartado 6.1.2; la validez de las cinco
+  ecuaciones, de la tabla 6 y el apéndice 14A; la comparación en mayores, del
+  apéndice 10. Datos tomados del cuaderno de fuentes del dueño, sin cotejar
+  aún página a página con el PDF.
 - EFSA 2010: carbohidratos y grasas
   (<https://www.efsa.europa.eu/en/press/news/nda100326>).
 - EFSA 2012: proteína, *EFSA Journal* 2012;10(2):2557
   (<https://www.efsa.europa.eu/en/press/news/120209>).
 - Mifflin MD, St Jeor ST y otros, *Am J Clin Nutr* 1990;51(2):241-247.
   Se ajustó con adultos de 19 a 78 años.
-- **Lo supongo:** el criterio 5 es coherente con ese rango, pero aplicar la
-  ecuación a los 18 años queda en el borde del estudio.
+- El corte en 18 años del criterio 5 coincide con EFSA (2013), que trata como
+  adultos a partir de los 18 años.
 
 ### HU-02 · Cambiar los objetivos
 
@@ -177,7 +188,8 @@ adaptarlos a lo que me diga un profesional.
   llama «tumaca». Para cumplir el caso 3 hacen falta **sinónimos de búsqueda**
   (tomate rallado ↔ tumaca), como los de P19 en #12.
 - **Lo supongo:** el registro elegido es el producto exacto del análisis
-  competitivo. Hay que confirmarlo con el EAN del envase.
+  competitivo. Hay que confirmarlo con el EAN del envase. **Pendiente** de una
+  respuesta externa que espera el dueño (10/12/2026).
 
 ### HU-04 · Escanear el código de barras
 
@@ -233,7 +245,8 @@ raciones, **para** que las cifras sean las mías.
 (`bedca.md`, apartado 7, opción A).
 
 **Bloqueada por (solo las raciones):** aclarar la licencia de esa tabla. **No lo
-sé:** si se puede reutilizar en la app; `bedca.md` lo deja como condición.
+sé:** si se puede reutilizar en la app; `bedca.md` lo deja como condición. No
+se abre ticket hasta recibir respuesta (D1).
 
 **Criterios de aceptación:**
 
@@ -270,9 +283,9 @@ configuradas por mí, **para** revisar mi día a mi manera.
 3. *(Opcional)* Cuando el usuario añade, renombra o quita una comida, entonces
    los cambios valen para los días siguientes.
 
-**Duda abierta:** qué pasa con los registros de una comida que se borra.
-Posibles respuestas: se mueven a otra comida, se impide borrarla si tiene
-registros o se borran con aviso.
+4. Dada una comida con registros, cuando el usuario la borra, entonces la app
+   avisa antes de cuántos registros se van a borrar y, si confirma, se borran
+   con ella (D1). Si cancela, no cambia nada.
 
 ### HU-08 · Modificar o eliminar un registro
 
@@ -334,7 +347,10 @@ saber de dónde sale lo que registro.
    general.
 3. Los textos usan «fuente oficial» y nunca «certificado», «avalado» ni nada que
    insinúe que el organismo respalda la app (L1).
-4. **Caso:** un producto de AESAN 2022 cita AESAN y 2022.
+4. **Caso:** un producto de AESAN 2022 cita AESAN y 2022, y la ficha avisa de
+   que los datos son de productos del mercado español en 2022 y pueden haber
+   cambiado desde entonces (composición, marca o nombre, o retirada del
+   mercado). Lo exige la resolución de AESAN del 11/12/2026.
 
 ### HU-12 · Distinguir un valor que falta o es estimado
 
@@ -347,14 +363,13 @@ saber de dónde sale lo que registro.
 
 1. Dado un nutriente sin valor en la fuente, entonces la ficha lo muestra como
    «desconocido», nunca como 0 (P6).
-2. *(Bloqueado)* Dado un valor que la fuente marca como estimado o imputado,
-   entonces la ficha lo distingue del medido.
+2. Dado un valor que la fuente marca como estimado o imputado, entonces la
+   ficha lo distingue del medido. Solo se aplica a las fuentes que lo marcan.
 
-**Bloqueada por (criterio 2):** saber si algún campo de AESAN distingue los
-valores imputados. Está preguntado en la solicitud de reutilización del
-03/12/2026. Según la memoria del TFG, la primera respuesta de AESAN remitió al
-informe metodológico sin señalar ningún campo. Si no hay campo, solo se aplica
-el criterio 1.
+**AESAN 2022:** solo se aplica el criterio 1. La resolución de AESAN del
+11/12/2026 confirma que ningún campo de su base de datos distingue los valores
+de la etiqueta de los asignados durante la depuración; los criterios de
+depuración están en el informe metodológico de AESAN (2025).
 
 ### HU-13 · Tener una cuenta
 
@@ -446,13 +461,12 @@ de su título; hay que revisarla.
 
 ## 6. Dudas abiertas
 
+Las dos esperan a terceros.
+
 | # | Historia | Duda |
 |---|---|---|
-| 1 | HU-01 | Porcentajes de macros por defecto |
-| 2 | HU-01 | Mifflin-St Jeor o Henry (2005) con los factores de EFSA (2013) |
-| 3 | HU-07 | Qué pasa con los registros de una comida borrada |
-| 4 | HU-06 | Licencia de la tabla de raciones del Ministerio |
-| 5 | HU-03 | Confirmar con el EAN del envase que los registros del caso de prueba son los productos exactos |
+| 1 | HU-06 | Licencia de la tabla de raciones del Ministerio |
+| 2 | HU-03 | Confirmar con el EAN del envase que los registros del caso de prueba son los productos exactos |
 
 ## 7. Reglas del catálogo
 
